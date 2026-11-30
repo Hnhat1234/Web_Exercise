@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Categories')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <div class="page-head">
+    <div>
+      <h1>Categories</h1>
+      <p class="sub">Browse all categories or search by name.</p>
+    </div>
+  </div>
+
+  <form class="search" th:action="@{/categories}" method="get">
+    <input type="text" name="name" th:value="${name}" placeholder="Search categories">
+    <input type="hidden" name="size" th:value="${size}">
+    <button class="btn" type="submit">Search</button>
+    <a class="btn" th:if="${!#strings.isEmpty(name)}" th:href="@{/categories(size=${size})}">Clear</a>
+  </form>
+
+  <p class="empty" th:if="${categories.empty}">No categories found.</p>
+
+  <div class="category-grid" th:unless="${categories.empty}">
+    <article class="category-card" th:each="category : ${categories.content}">
+      <h2 th:text="${category.name}">Category</h2>
+      <p th:text="${#strings.isEmpty(category.description) ? 'No description.' : category.description}">Description</p>
+    </article>
+  </div>
+
+  <div class="pager" th:if="${totalPages > 1}">
+    <th:block th:each="p : ${#numbers.sequence(1, totalPages)}">
+      <span class="current" th:if="${p == currentPage}" th:text="${p}">1</span>
+      <a th:unless="${p == currentPage}"
+         th:href="@{/categories(name=${name}, page=${p}, size=${size})}"
+         th:text="${p}">1</a>
+    </th:block>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

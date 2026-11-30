@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Home')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1>Welcome, <span th:text="${session.username}">user</span></h1>
+  <p class="muted">You are signed in as <strong th:text="${session.role}">ROLE</strong>.</p>
+
+  <div class="card mt-lg">
+    <p class="muted mt-0">Browse the available categories and search for one by name.</p>
+    <a class="btn" th:href="@{/categories}">Browse categories</a>
+    <a class="btn" th:if="${session.role == 'ADMIN'}" th:href="@{/admin}">Open admin dashboard</a>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

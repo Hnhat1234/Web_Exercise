@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Category')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <h1 th:text="${categoryId != null} ? 'Edit category' : 'New category'">New category</h1>
+
+  <p class="alert alert-error" th:if="${error}" th:text="${error}">Error</p>
+
+  <form class="card stack" method="post"
+        th:with="actionUrl=${categoryId != null ? '/admin/categories/' + categoryId : '/admin/categories'}"
+        th:action="@{${actionUrl}}">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" th:value="${category.name}" maxlength="50" required>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description" maxlength="255" th:text="${category.description}"></textarea>
+
+    <div class="form-actions">
+      <button class="btn" type="submit">Save</button>
+      <a class="btn" th:href="@{/admin/categories}">Cancel</a>
+    </div>
+  </form>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

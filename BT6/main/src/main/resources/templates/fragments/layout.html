@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${title}">Web Exercise</title>
+  <link rel="icon" th:href="@{/images/favicon.svg}" type="image/svg+xml">
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<header class="site-header" th:fragment="header">
+  <a class="banner" th:href="@{/}" aria-label="Home">
+    <img th:src="@{/images/header.svg}" alt="Site banner">
+  </a>
+  <div class="navbar">
+    <div class="container navbar-inner">
+      <a class="brand" th:href="@{/}">Web Exercise</a>
+      <nav class="nav">
+        <a th:if="${session.userId != null}" th:href="@{/home}">Home</a>
+        <a th:if="${session.userId != null}" th:href="@{/categories}">Categories</a>
+        <a th:if="${session.role == 'ADMIN'}" th:href="@{/admin}">Users</a>
+        <a th:if="${session.role == 'ADMIN'}" th:href="@{/admin/categories}">Manage categories</a>
+        <form th:if="${session.userId != null}" th:action="@{/logout}" method="post" class="inline">
+          <button class="btn btn-ghost" type="submit">Sign out</button>
+        </form>
+        <a th:if="${session.userId == null}" th:href="@{/login}">Sign in</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<footer class="site-footer" th:fragment="footer">
+  <div class="container footer-inner">
+    <div class="footer-block">
+      <p class="footer-name">Le Quang Minh - 24162072</p>
+      <p class="footer-note">Web Programming &mdash; Exercise BT6</p>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:hnhat123n@gmail.com">hnhat123n@gmail.com</a>
+      <span class="dot">&middot;</span>
+      <a href="https://github.com/Hnhat1234">github.com/Hnhat1234</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
