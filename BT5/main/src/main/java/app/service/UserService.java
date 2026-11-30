@@ -1,9 +1,9 @@
 package app.service;
 
-import java.util.List;
-
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Page;
 
 import app.model.Role;
 import app.model.User;
@@ -27,6 +27,16 @@ public class UserService {
         return userRepository.existsByEmail(email);
     }
 
+    @Transactional(readOnly = true)
+    public Page<User> findByNameContaining(String keywords, Pageable page) {
+        return userRepository.findByUsernameContainingIgnoreCase(keywords, page);
+    }
+
+    @Transactional(readOnly = true)
+    public Page<User> findAll(Pageable page) {
+        return userRepository.findAll(page);
+    }
+
     @Transactional
     public User register(String username, String email, String password, Role role) {
         User user = new User();
@@ -42,10 +52,5 @@ public class UserService {
         return userRepository.findByUsername(username)
                 .filter(user -> Hash.checkPassword(password, user.getPassword()))
                 .orElse(null);
-    }
-
-    @Transactional(readOnly = true)
-    public List<User> findAll() {
-        return userRepository.findAll();
     }
 }

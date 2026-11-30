@@ -10,23 +10,12 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 
 public class TomCatJSPConfig {
-
-
- @Bean
-
- public WebServerFactoryCustomizer<WebServerFactory> staticResourceCustomizer() {
-
- return factory -> {
-
- if (factory instanceof TomcatServletWebServerFactory tomcatFactory) {
-
- tomcatFactory.addContextCustomizers(context -> context.addLifecycleListener(new JSPStaticResourceConfigurer(context)));
-
- }
-
- };
-
- }
-
-
+	@Bean
+	public WebServerFactoryCustomizer<WebServerFactory> staticResourceCustomizer() {
+			return factory -> {
+				if (factory instanceof TomcatServletWebServerFactory tomcatFactory) {
+					tomcatFactory.addContextCustomizers(context -> context.addLifecycleListener(new JSPStaticResourceConfigurer(context)));
+				}
+			};
+	}
 }
