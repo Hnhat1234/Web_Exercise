@@ -6,10 +6,10 @@
   <version>0.0.1-SNAPSHOT</version>
 
   <properties>
-    <!-- Spring Boot 3.x requires Java 17 -->
+    <!-- Spring Boot 4.x requires Java 17 -->
     <maven.compiler.release>17</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <spring-boot.version>3.0.0</spring-boot.version>
+    <spring-boot.version>4.2.0</spring-boot.version>
   </properties>
 
   <!-- Import the Spring Boot BOM so Spring + Tomcat artifacts share one consistent version set -->
@@ -36,6 +36,12 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-thymeleaf</artifactId>
+    </dependency>
+
+    <!-- Spring Security (form login for the auth controller) -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-security</artifactId>
     </dependency>
 
     <!-- Persistence: Spring Data JPA + Hibernate -->
