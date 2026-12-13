@@ -452,3 +452,68 @@ tbody tr:last-child td {
     gap: 12px;
   }
 }
+
+/* ---- Profile & avatar ---- */
+.avatar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.avatar-sm {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border-strong);
+}
+
+.profile-avatar {
+  margin: 8px 0;
+}
+
+.profile-avatar img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+}
+
+.avatar-empty {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 1px dashed var(--border-strong);
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.profile-name {
+  margin: 8px 0 0;
+  font-weight: 600;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 14px 0 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.checkbox input {
+  width: auto;
+  margin: 0;
+}
+
+input[type="file"] {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 14px;
+}

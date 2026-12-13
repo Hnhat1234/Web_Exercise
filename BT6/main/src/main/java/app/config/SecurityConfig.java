@@ -2,6 +2,7 @@ package app.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.core.userdetails.UserDetailsService;
@@ -27,12 +28,15 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
-            AuthenticationSuccessHandler successHandler, Validator validator) throws Exception {
+            AuthenticationSuccessHandler successHandler, Validator validator,
+            @Value("${app.security.remember-me-key}") String rememberMeKey) throws Exception {
         http
                 .addFilterBefore(new LoginValidationFilter(validator),
                         UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/register", "/admin/register").permitAll()
+                        .requestMatchers("/login", "/register", "/admin/register",
+                                "/verify-email", "/verify-email/resend",
+                                "/forgot-password", "/reset-password").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**",
                                 "/favicon.ico", "/error").permitAll()
                         .anyRequest().authenticated())
@@ -42,11 +46,15 @@ public class SecurityConfig {
                         .successHandler(successHandler)
                         .failureUrl("/login?error")
                         .permitAll())
+                .rememberMe(remember -> remember
+                        .key(rememberMeKey)
+                        .rememberMeParameter("remember-me")
+                        .tokenValiditySeconds(14 * 24 * 60 * 60))
                 .logout(logout -> logout
                         .logoutUrl("/logout")
                         .logoutSuccessUrl("/login")
                         .invalidateHttpSession(true)
-                        .deleteCookies("JSESSIONID"));
+                        .deleteCookies("JSESSIONID", "remember-me"));
         return http.build();
     }
 
@@ -59,6 +67,7 @@ public class SecurityConfig {
             session.setAttribute("userId", user.getId());
             session.setAttribute("username", user.getUsername());
             session.setAttribute("role", user.getRole().name());
+            session.setAttribute("avatarUrl", user.getAvatarUrl());
 
             String target = user.getRole() == Role.ADMIN ? "/admin" : "/home";
             response.sendRedirect(request.getContextPath() + target);

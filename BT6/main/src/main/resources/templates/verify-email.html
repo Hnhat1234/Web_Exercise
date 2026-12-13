@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Verify email')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <div class="card narrow stack">
+    <h1>Verify your email</h1>
+
+    <p class="alert alert-error" th:if="${error}" th:text="${error}">Error</p>
+    <p class="alert alert-success" th:if="${message}" th:text="${message}">Message</p>
+
+    <p class="muted mt-0" th:if="${username != null and username != ''}">
+      Enter the 6-digit code we sent to your email address.
+    </p>
+
+    <form th:action="@{/verify-email}" method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" th:value="${username}"
+             autocomplete="username" required>
+
+      <label for="otp">Verification code</label>
+      <input type="text" id="otp" name="otp" inputmode="numeric" pattern="[0-9]{6}"
+             maxlength="6" autocomplete="one-time-code" required>
+
+      <button class="btn btn-primary" type="submit">Verify email</button>
+    </form>
+
+    <form th:action="@{/verify-email/resend}" method="post" class="mt-lg">
+      <input type="hidden" name="username" th:value="${username}">
+      <button class="btn btn-ghost" type="submit">Resend code</button>
+    </form>
+
+    <p class="muted">Back to <a th:href="@{/login}">sign in</a></p>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

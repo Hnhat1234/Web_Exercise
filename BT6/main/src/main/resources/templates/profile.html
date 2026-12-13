@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head th:replace="~{fragments/layout :: head('Profile')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+
+<main class="container">
+  <div class="card narrow stack">
+    <h1>Your profile</h1>
+
+    <p class="alert alert-error" th:if="${error}" th:text="${error}">Error</p>
+    <p class="alert alert-success" th:if="${message}" th:text="${message}">Message</p>
+
+    <div class="profile-avatar">
+      <img th:if="${user.avatarUrl != null}" th:src="${user.avatarUrl}" alt="Your avatar">
+      <span th:if="${user.avatarUrl == null}" class="avatar-empty">No avatar yet</span>
+    </div>
+
+    <p class="profile-name" th:text="${user.username}">username</p>
+    <p class="muted" th:text="${user.email}">email</p>
+
+    <form th:action="@{/profile/avatar}" method="post" enctype="multipart/form-data">
+      <label for="image">Avatar image</label>
+      <input type="file" id="image" name="image" accept="image/*" required>
+
+      <button class="btn btn-primary" type="submit">Upload avatar</button>
+    </form>
+  </div>
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+</body>
+</html>

@@ -35,6 +35,24 @@ public class User {
     @Column(name = "created_at", nullable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 
+    @Column(name = "email_verified")
+    private Boolean emailVerified = false;
+
+    @Column(name = "verification_otp", length = 6)
+    private String verificationOtp;
+
+    @Column(name = "verification_otp_expires_at")
+    private LocalDateTime verificationOtpExpiresAt;
+
+    @Column(name = "reset_otp", length = 6)
+    private String resetOtp;
+
+    @Column(name = "reset_otp_expires_at")
+    private LocalDateTime resetOtpExpiresAt;
+
+    @Column(name = "avatar_url", length = 500)
+    private String avatarUrl;
+
     public Long getId() {
         return id;
     }
@@ -77,5 +95,53 @@ public class User {
 
     public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public Boolean getEmailVerified() {
+        return emailVerified;
+    }
+
+    public void setEmailVerified(Boolean emailVerified) {
+        this.emailVerified = emailVerified;
+    }
+
+    public String getVerificationOtp() {
+        return verificationOtp;
+    }
+
+    public void setVerificationOtp(String verificationOtp) {
+        this.verificationOtp = verificationOtp;
+    }
+
+    public LocalDateTime getVerificationOtpExpiresAt() {
+        return verificationOtpExpiresAt;
+    }
+
+    public void setVerificationOtpExpiresAt(LocalDateTime verificationOtpExpiresAt) {
+        this.verificationOtpExpiresAt = verificationOtpExpiresAt;
+    }
+
+    public String getResetOtp() {
+        return resetOtp;
+    }
+
+    public void setResetOtp(String resetOtp) {
+        this.resetOtp = resetOtp;
+    }
+
+    public LocalDateTime getResetOtpExpiresAt() {
+        return resetOtpExpiresAt;
+    }
+
+    public void setResetOtpExpiresAt(LocalDateTime resetOtpExpiresAt) {
+        this.resetOtpExpiresAt = resetOtpExpiresAt;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
     }
 }

@@ -19,6 +19,10 @@
       <nav class="nav">
         <a th:if="${session.userId != null}" th:href="@{/home}">Home</a>
         <a th:if="${session.userId != null}" th:href="@{/categories}">Categories</a>
+        <a th:if="${session.userId != null}" th:href="@{/profile}" class="avatar-link">
+          <img th:if="${session.avatarUrl != null}" th:src="${session.avatarUrl}" alt="" class="avatar-sm">
+          <span th:text="${session.username}">Profile</span>
+        </a>
         <a th:if="${session.role == 'ADMIN'}" th:href="@{/admin}">Users</a>
         <a th:if="${session.role == 'ADMIN'}" th:href="@{/admin/categories}">Manage categories</a>
         <form th:if="${session.userId != null}" th:action="@{/logout}" method="post" class="inline">

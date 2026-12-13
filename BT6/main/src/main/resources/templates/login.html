@@ -8,8 +8,20 @@
   <div class="card narrow stack">
     <h1>Sign in</h1>
 
-    <p class="alert alert-error" th:if="${param.error != null and loginErrors == null}">Invalid username or password.</p>
-    <p class="alert alert-success" th:if="${param.registered != null}">Your account has been created. Please sign in.</p>
+    <p class="alert alert-error"
+       th:if="${param.error != null and loginErrors == null and authError == null}">
+      Invalid username or password.
+    </p>
+    <p class="alert alert-error" th:if="${authError != null}" th:text="${authError}">Error</p>
+    <p class="alert alert-success" th:if="${param.registered != null}">
+      Your account has been created. Please sign in.
+    </p>
+    <p class="alert alert-success" th:if="${param.verified != null}">
+      Your email has been verified. Please sign in.
+    </p>
+    <p class="alert alert-success" th:if="${param.reset != null}">
+      Your password has been updated. Please sign in.
+    </p>
 
     <form th:action="@{/login}" th:object="${loginRequest}" method="post">
       <label for="username">Username</label>
@@ -22,10 +34,16 @@
       <p class="field-error" th:if="${loginErrors != null and loginErrors['password'] != null}"
          th:text="${loginErrors['password']}">Please enter your password.</p>
 
+      <label class="checkbox" for="remember-me">
+        <input type="checkbox" id="remember-me" name="remember-me">
+        Remember me for 14 days
+      </label>
+
       <button class="btn btn-primary" type="submit">Sign in</button>
     </form>
 
     <p class="muted">Don't have an account? <a th:href="@{/register}">Register</a></p>
+    <p class="muted">Forgot your password? <a th:href="@{/forgot-password}">Reset it</a></p>
     <p class="muted">Administrator? <a th:href="@{/admin/register}">Admin sign-up</a></p>
   </div>
 </main>

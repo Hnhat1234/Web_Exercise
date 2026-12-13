@@ -18,6 +18,10 @@ public class AppUserDetails implements UserDetails {
 
     private Role role;
 
+    private Boolean emailVerified;
+
+    private String avatarUrl;
+
     private List<GrantedAuthority> authorities = List.of();
 
     @Override
@@ -63,6 +67,22 @@ public class AppUserDetails implements UserDetails {
         this.role = role;
     }
 
+    public Boolean getEmailVerified() {
+        return emailVerified;
+    }
+
+    public void setEmailVerified(Boolean emailVerified) {
+        this.emailVerified = emailVerified;
+    }
+
+    public String getAvatarUrl() {
+        return avatarUrl;
+    }
+
+    public void setAvatarUrl(String avatarUrl) {
+        this.avatarUrl = avatarUrl;
+    }
+
     @Override
     public boolean isAccountNonExpired() {
         return true;
@@ -80,6 +100,6 @@ public class AppUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return true;
+        return emailVerified == null || emailVerified;
     }
 }

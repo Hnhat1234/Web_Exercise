@@ -11,6 +11,7 @@
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     <spring-boot.version>4.2.0</spring-boot.version>
     <mapstruct.version>1.6.3</mapstruct.version>
+    <cloudinary.version>2.7.0</cloudinary.version>
   </properties>
 
   <!-- Import the Spring Boot BOM so Spring + Tomcat artifacts share one consistent version set -->
@@ -49,6 +50,19 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-validation</artifactId>
+    </dependency>
+
+    <!-- Gmail SMTP for verification and password-reset codes -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-mail</artifactId>
+    </dependency>
+
+    <!-- Cloudinary image uploads -->
+    <dependency>
+      <groupId>com.cloudinary</groupId>
+      <artifactId>cloudinary-http5</artifactId>
+      <version>${cloudinary.version}</version>
     </dependency>
 
     <!-- MapStruct: entity <-> DTO/principal mappings -->
