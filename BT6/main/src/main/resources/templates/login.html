@@ -8,15 +8,19 @@
   <div class="card narrow stack">
     <h1>Sign in</h1>
 
-    <p class="alert alert-error" th:if="${error}" th:text="${error}">Error</p>
+    <p class="alert alert-error" th:if="${param.error != null and loginErrors == null}">Invalid username or password.</p>
     <p class="alert alert-success" th:if="${param.registered != null}">Your account has been created. Please sign in.</p>
 
-    <form th:action="@{/login}" method="post">
+    <form th:action="@{/login}" th:object="${loginRequest}" method="post">
       <label for="username">Username</label>
-      <input type="text" id="username" name="username" autocomplete="username" required>
+      <input type="text" id="username" th:field="*{username}" autocomplete="username" required autofocus>
+      <p class="field-error" th:if="${loginErrors != null and loginErrors['username'] != null}"
+         th:text="${loginErrors['username']}">Please enter your username.</p>
 
       <label for="password">Password</label>
-      <input type="password" id="password" name="password" autocomplete="current-password" required>
+      <input type="password" id="password" th:field="*{password}" autocomplete="current-password" required>
+      <p class="field-error" th:if="${loginErrors != null and loginErrors['password'] != null}"
+         th:text="${loginErrors['password']}">Please enter your password.</p>
 
       <button class="btn btn-primary" type="submit">Sign in</button>
     </form>

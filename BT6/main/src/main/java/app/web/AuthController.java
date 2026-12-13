@@ -1,16 +1,16 @@
 package app.web;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RequestParam;
 
+import app.dto.LoginRequest;
 import app.model.Role;
-import app.model.User;
 import app.service.UserService;
 import app.validation.InputChecks;
 
@@ -29,35 +29,20 @@ public class AuthController {
     }
 
     @GetMapping("/login")
-    public String loginForm(HttpSession session) {
+    @SuppressWarnings("unchecked")
+    public String loginForm(HttpSession session, Model model) {
         if (session.getAttribute("userId") != null) {
             return redirectForRole((String) session.getAttribute("role"));
         }
+
+        LoginRequest loginRequest = (LoginRequest) session.getAttribute("loginRequest");
+        Map<String, String> loginErrors = (Map<String, String>) session.getAttribute("loginErrors");
+        session.removeAttribute("loginRequest");
+        session.removeAttribute("loginErrors");
+
+        model.addAttribute("loginRequest", loginRequest != null ? loginRequest : new LoginRequest());
+        model.addAttribute("loginErrors", loginErrors);
         return "login";
-    }
-
-    @PostMapping("/login")
-    public String login(@RequestParam String username,
-                        @RequestParam String password,
-                        HttpSession session,
-                        Model model) {
-        username = username == null ? "" : username.trim();
-
-        if (InputChecks.isBlank(username) || password == null || password.isEmpty()) {
-            model.addAttribute("error", "Please enter your username and password.");
-            return "login";
-        }
-
-        User user = userService.authenticate(username, password);
-        if (user == null) {
-            model.addAttribute("error", "Invalid username or password.");
-            return "login";
-        }
-
-        session.setAttribute("userId", user.getId());
-        session.setAttribute("username", user.getUsername());
-        session.setAttribute("role", user.getRole().name());
-        return redirectForRole(user.getRole().name());
     }
 
     @GetMapping("/register")
@@ -91,12 +76,6 @@ public class AuthController {
             return "admin-register";
         }
         return createAccount(username, email, password, Role.ADMIN, "admin-register", model);
-    }
-
-    @RequestMapping(value = "/logout", method = {RequestMethod.GET, RequestMethod.POST})
-    public String logout(HttpSession session) {
-        session.invalidate();
-        return "redirect:/login";
     }
 
     private String createAccount(String username, String email, String password, Role role,

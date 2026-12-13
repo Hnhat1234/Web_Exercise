@@ -266,6 +266,12 @@ textarea {
   color: var(--success-text);
 }
 
+.field-error {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--error-text);
+}
+
 .muted {
   font-size: 13px;
   color: var(--text-muted);

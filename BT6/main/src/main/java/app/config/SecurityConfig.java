@@ -1,27 +1,25 @@
 package app.config;
 
-import java.util.Collection;
-import java.util.List;
-
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
+import app.mapper.UserMapper;
 import app.model.Role;
-import app.model.User;
 import app.repository.UserRepository;
+import app.security.AppUserDetails;
+import app.security.LoginValidationFilter;
 import app.util.Hash;
 
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.Validator;
 
 @Configuration
 @EnableWebSecurity
@@ -29,8 +27,10 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
-            AuthenticationSuccessHandler successHandler) throws Exception {
+            AuthenticationSuccessHandler successHandler, Validator validator) throws Exception {
         http
+                .addFilterBefore(new LoginValidationFilter(validator),
+                        UsernamePasswordAuthenticationFilter.class)
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/login", "/register", "/admin/register").permitAll()
                         .requestMatchers("/css/**", "/js/**", "/images/**", "/webjars/**",
@@ -53,7 +53,7 @@ public class SecurityConfig {
     @Bean
     public AuthenticationSuccessHandler authenticationSuccessHandler() {
         return (request, response, authentication) -> {
-            User user = ((AppUserDetails) authentication.getPrincipal()).getUser();
+            AppUserDetails user = (AppUserDetails) authentication.getPrincipal();
 
             HttpSession session = request.getSession();
             session.setAttribute("userId", user.getId());
@@ -66,9 +66,9 @@ public class SecurityConfig {
     }
 
     @Bean
-    public UserDetailsService userDetailsService(UserRepository userRepository) {
+    public UserDetailsService userDetailsService(UserRepository userRepository, UserMapper userMapper) {
         return username -> userRepository.findByUsername(username)
-                .map(AppUserDetails::new)
+                .map(userMapper::toUserDetails)
                 .orElseThrow(() -> new UsernameNotFoundException("Invalid username or password."));
     }
 
@@ -85,53 +85,5 @@ public class SecurityConfig {
                 return Hash.checkPassword(rawPassword.toString(), encodedPassword);
             }
         };
-    }
-
-    private static final class AppUserDetails implements UserDetails {
-
-        private final User user;
-
-        private AppUserDetails(User user) {
-            this.user = user;
-        }
-
-        private User getUser() {
-            return user;
-        }
-
-        @Override
-        public Collection<? extends GrantedAuthority> getAuthorities() {
-            return List.of(new SimpleGrantedAuthority("ROLE_" + user.getRole().name()));
-        }
-
-        @Override
-        public String getPassword() {
-            return user.getPassword();
-        }
-
-        @Override
-        public String getUsername() {
-            return user.getUsername();
-        }
-
-        @Override
-        public boolean isAccountNonExpired() {
-            return true;
-        }
-
-        @Override
-        public boolean isAccountNonLocked() {
-            return true;
-        }
-
-        @Override
-        public boolean isCredentialsNonExpired() {
-            return true;
-        }
-
-        @Override
-        public boolean isEnabled() {
-            return true;
-        }
     }
 }
