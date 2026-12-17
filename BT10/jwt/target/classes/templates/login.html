@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<main class="shell">
+  <section class="card">
+    <h1>Sign in</h1>
+    <p class="muted">JWT authentication with Nimbus</p>
+
+    <p class="alert error" th:if="${error != null}" th:text="${error}">Error</p>
+    <p class="alert success" th:if="${registered != null}">Registration successful. Please sign in.</p>
+    <p class="alert success" th:if="${param.logout != null}">You have been signed out.</p>
+
+    <form th:action="@{/login}" method="post">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" th:value="${username}"
+             autocomplete="username" required autofocus>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password"
+             autocomplete="current-password" required>
+
+      <button type="submit">Sign in</button>
+    </form>
+
+    <p class="muted">No account? <a th:href="@{/register}">Create one</a></p>
+  </section>
+</main>
+</body>
+</html>

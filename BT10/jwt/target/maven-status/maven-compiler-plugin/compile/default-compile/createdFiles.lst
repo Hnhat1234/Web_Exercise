@@ -1,0 +1,6 @@
+Repository/UserRepository.class
+Controller/HomeController.class
+Service/AuthService.class
+Controller/AuthController.class
+app/JavaApplication.class
+Model/User.class
